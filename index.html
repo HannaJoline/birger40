@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Birger fyller 40! 🎂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #d4a853;
+  --gold-light: #f0d48a;
+  --dark: #1a1a2e;
+  --darker: #0f0f1a;
+  --accent: #e94560;
+}
+
+body {
+  background: var(--darker);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Particle canvas */
+#particles {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: radial-gradient(ellipse at center, rgba(212,168,83,0.15) 0%, transparent 70%);
+}
+
+.crown {
+  font-size: 6rem;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), #fff, var(--gold-light));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero .subtitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+
+.hero .year {
+  font-size: clamp(5rem, 15vw, 12rem);
+  font-weight: 900;
+  font-family: 'Playfair Display', serif;
+  color: rgba(212,168,83,0.1);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  letter-spacing: 2rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sections */
+.section {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+
+.timeline-content {
+  width: 45%;
+  padding: 1.5rem;
+  background: rgba(212,168,83,0.08);
+  border: 1px solid rgba(212,168,83,0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.timeline-content:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(212,168,83,0.2);
+}
+
+.timeline-dot {
+  width: 10%;
+  display: flex;
+  justify-content: center;
+}
+
+.timeline-dot span {
+  width: 20px;
+  height: 20px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 3px solid var(--darker);
+  box-shadow: 0 0 15px rgba(212,168,83,0.5);
+}
+
+.timeline-content .year-label {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-content p {
+  color: #ccc;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Tribute text */
+.tribute {
+  text-align: center;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  line-height: 2;
+  color: #ddd;
+  padding: 3rem 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.tribute .highlight {
+  color: var(--gold);
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Gift section */
+.gift-section {
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.gift-box {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(212,168,83,0.15), rgba(212,168,83,0.05));
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 3rem;
+  max-width: 600px;
+  position: relative;
+  overflow: hidden;
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212,168,83,0.2); }
+  50% { box-shadow: 0 0 60px rgba(212,168,83,0.4); }
+}
+
+.gift-box .gift-emoji {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+
+.gift-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.gift-box p {
+  color: #ccc;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.gift-box .reveal-text {
+  margin-top: 1.5rem;
+  font-size: 1.3rem;
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+/* Confetti burst on click */
+.confetti-btn {
+  margin-top: 2rem;
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--darker);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.3s;
+}
+
+.confetti-btn:hover { transform: scale(1.08); }
+
+/* Counter */
+.counter-section {
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.counter-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.counter-item {
+  background: rgba(212,168,83,0.08);
+  border: 1px solid rgba(212,168,83,0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  min-width: 150px;
+}
+
+.counter-item .number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.counter-item .label {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+/* Footer love */
+.footer-love {
+  text-align: center;
+  padding: 4rem 2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  position: relative;
+  z-index: 1;
+}
+
+.heart {
+  display: inline-block;
+  color: var(--accent);
+  animation: heartbeat 1.5s ease infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.3); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.2); }
+  60% { transform: scale(1); }
+}
+
+/* Fireworks canvas */
+#fireworks {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .timeline::before { left: 20px; }
+  .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; }
+  .timeline-content { width: 100%; margin-left: 40px; }
+  .timeline-dot { position: absolute; left: 10px; }
+  .counter-grid { gap: 1rem; }
+  .hero .year { display: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<canvas id="fireworks"></canvas>
+
+<section class="hero">
+  <div class="year">40</div>
+  <div class="crown">👑</div>
+  <h1>Birger fyller 40</h1>
+  <p class="subtitle">En hyllning till en fantastisk man, pappa och livskamrat</p>
+  <p style="color: #888; margin-top:1rem; font-size: 1.1rem; position:relative; z-index:1;">28 februari 2026</p>
+</section>
+
+<section class="section">
+  <h2>✨ 40 år av storhet ✨</h2>
+  <div class="tribute">
+    <p>
+      Du är mannen som gick från att vara <span class="highlight">den smartaste killen i rummet</span> 
+      till att bli <span class="highlight">den varmaste pappan i huset</span>.<br><br>
+      Du är <span class="highlight">AI-experten</span> som kan förklara neurala nätverk 
+      men också byta blöjor i mörkret klockan tre på natten.<br><br>
+      Du är <span class="highlight">docenten</span> som undervisar framtidens forskare 
+      men aldrig glömmer att leka med sina egna barn.<br><br>
+      Du är <span class="highlight">min älskade gubbe</span> — 
+      och idag firar vi dig.
+    </p>
+  </div>
+</section>
+
+<section class="section counter-section">
+  <h2>📊 Birger i siffror</h2>
+  <div class="counter-grid">
+    <div class="counter-item">
+      <div class="number" data-target="14610">0</div>
+      <div class="label">dagar levda</div>
+    </div>
+    <div class="counter-item">
+      <div class="number" data-target="350640">0</div>
+      <div class="label">timmar upplevda</div>
+    </div>
+    <div class="counter-item">
+      <div class="number">∞</div>
+      <div class="label">koppar kaffe druckna</div>
+    </div>
+    <div class="counter-item">
+      <div class="number">2</div>
+      <div class="label">fantastiska barn</div>
+    </div>
+    <div class="counter-item">
+      <div class="number">1</div>
+      <div class="label">oändlig kärlek</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🎬 Livets kapitel</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="year-label">1986</div>
+        <p>🌟 En legend föds. Världen visste inte ännu vad som väntade.</p>
+      </div>
+      <div class="timeline-dot"><span></span></div>
+      <div class="timeline-content" style="visibility:hidden"></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" style="visibility:hidden"></div>
+      <div class="timeline-dot"><span></span></div>
+      <div class="timeline-content">
+        <div class="year-label">🎓 Akademin</div>
+        <p>Från student till forskare till docent. Hjärnan som aldrig slutar vara nyfiken.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="year-label">💕 Kärleken</div>
+        <p>Hittade Joline. Byggde ett liv. Blev ett team som klarar allt — tillsammans.</p>
+      </div>
+      <div class="timeline-dot"><span></span></div>
+      <div class="timeline-content" style="visibility:hidden"></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" style="visibility:hidden"></div>
+      <div class="timeline-dot"><span></span></div>
+      <div class="timeline-content">
+        <div class="year-label">👶 Pappa</div>
+        <p>Birk och Hedda — livets största äventyr. Världens bästa pappa.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="year-label">🤖 AI-pionjären</div>
+        <p>Associate Professor vid Uppsala universitet. Formar framtiden med artificiell intelligens.</p>
+      </div>
+      <div class="timeline-dot"><span></span></div>
+      <div class="timeline-content" style="visibility:hidden"></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" style="visibility:hidden"></div>
+      <div class="timeline-dot"><span></span></div>
+      <div class="timeline-content">
+        <div class="year-label">🎂 2026</div>
+        <p>40 år. Inte gammal — <em>legendarisk</em>. Det bästa ligger fortfarande framför dig.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gift-section">
+  <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.5rem); color:var(--gold); margin-bottom:2rem;">🎁 Din present</h2>
+  <div class="gift-box">
+    <div class="gift-emoji">☕</div>
+    <h3>Sage Barista Express</h3>
+    <p>
+      Eftersom du druckit ungefär <strong>oändligt</strong> många koppar kaffe 
+      under dina 40 år, är det dags att uppgradera.<br><br>
+      En riktig espressomaskin med inbyggd kvarn.<br>
+      Latteart. Perfekt crema. Barista-level hemma.
+    </p>
+    <p class="reveal-text">Din kaffefuture börjar nu. ☕✨</p>
+  </div>
+  <br>
+  <button class="confetti-btn" onclick="launchFireworks()">🎆 Klicka för fyrverkeri!</button>
+</section>
+
+<section class="footer-love">
+  <p>Med all kärlek i världen,<br>
+  din Joline <span class="heart">❤️</span><br>
+  <small style="color:#888; font-size:0.8rem;">+ Birk & Hedda som kladdade på tangentbordet</small></p>
+</section>
+
+<script>
+// Particles
+const pc = document.getElementById('particles');
+const pctx = pc.getContext('2d');
+let pw, ph;
+function resizeP() { pw = pc.width = window.innerWidth; ph = pc.height = window.innerHeight; }
+resizeP(); window.addEventListener('resize', resizeP);
+
+const particles = Array.from({length: 80}, () => ({
+  x: Math.random() * pw, y: Math.random() * ph,
+  vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5,
+  r: Math.random()*2+1, a: Math.random()*0.5+0.2
+}));
+
+function drawParticles() {
+  pctx.clearRect(0,0,pw,ph);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if(p.x<0) p.x=pw; if(p.x>pw) p.x=0;
+    if(p.y<0) p.y=ph; if(p.y>ph) p.y=0;
+    pctx.beginPath();
+    pctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    pctx.fillStyle=`rgba(212,168,83,${p.a})`;
+    pctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// Counter animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const nums = e.target.querySelectorAll('[data-target]');
+      nums.forEach(n => {
+        const target = +n.dataset.target;
+        const dur = 2000;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now-start)/dur,1);
+          n.textContent = Math.floor(p*target).toLocaleString('sv-SE');
+          if(p<1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold:0.5});
+document.querySelectorAll('.counter-section').forEach(s=>observer.observe(s));
+
+// Timeline fade-in
+const tObserver = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) {
+      e.target.style.animationDelay = `${i*0.2}s`;
+      e.target.style.animationFillMode = 'forwards';
+      tObserver.unobserve(e.target);
+    }
+  });
+}, {threshold:0.2});
+document.querySelectorAll('.timeline-item').forEach(t => {
+  t.style.opacity='0';
+  tObserver.observe(t);
+});
+
+// Fireworks
+const fc = document.getElementById('fireworks');
+const fctx = fc.getContext('2d');
+function resizeF() { fc.width=window.innerWidth; fc.height=window.innerHeight; }
+resizeF(); window.addEventListener('resize', resizeF);
+
+let fworks = [];
+function launchFireworks() {
+  for(let i=0;i<7;i++) {
+    setTimeout(()=>{
+      const x = Math.random()*fc.width;
+      const y = Math.random()*fc.height*0.5;
+      const hue = Math.random()*60+30; // gold-ish
+      for(let j=0;j<80;j++) {
+        const a = Math.random()*Math.PI*2;
+        const v = Math.random()*5+2;
+        fworks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,hue,r:Math.random()*3+1});
+      }
+    }, i*300);
+  }
+}
+
+function drawFireworks() {
+  fctx.clearRect(0,0,fc.width,fc.height);
+  fworks = fworks.filter(f => f.life>0);
+  fworks.forEach(f => {
+    f.x+=f.vx; f.y+=f.vy; f.vy+=0.05; f.life-=0.015;
+    fctx.beginPath();
+    fctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    fctx.fillStyle=`hsla(${f.hue},80%,60%,${f.life})`;
+    fctx.fill();
+  });
+  requestAnimationFrame(drawFireworks);
+}
+drawFireworks();
+
+// Auto-launch on load
+setTimeout(launchFireworks, 1500);
+</script>
+</body>
+</html>
